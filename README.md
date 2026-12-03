@@ -1,4 +1,3 @@
-
 # Messy Lead Intake & Triage Pipeline
 
 An AI-powered lead intake and triage system that accepts raw lead information, extracts structured data using Groq, validates extracted information, checks email and website details, applies routing rules, and sends qualified leads through webhooks.
@@ -286,7 +285,6 @@ curl -X POST http://localhost:8000/api/ingest \
 ```
 
 A successful new lead submission should return HTTP `201`.
-
 A duplicate lead may return HTTP `200`, while invalid input may return HTTP `400`.
 
 ## 10. Project Documentation
@@ -296,3 +294,5 @@ A duplicate lead may return HTTP `200`, while invalid input may return HTTP `400
 - `backend/schema.sql` — Database schema.
 - `backend/sample_leads.csv` — Sample lead data for testing.
 - `backend/.
+LIVE URL :- https://lead-triage-api-7xna.onrender.com/
+Curl command:- under api documentation in website
