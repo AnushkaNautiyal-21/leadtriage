@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lead Triage</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><h1>Lead <span>Triage</span></h1><a href="/docs">API docs</a></header>
+  <main>
+    <p id="message" role="status" hidden></p>
+    <div class="grid">
+      <section>
+        <h2>Add one lead</h2>
+        <div id="presets" class="row"></div>
+        <form id="lead-form">
+          <label>Source
+            <select id="source"><option>email</option><option>form</option><option>dm</option><option>transcript</option></select>
+          </label>
+          <label>Message
+            <textarea id="raw" rows="6" maxlength="5000" required placeholder="Paste the inquiry here"></textarea>
+          </label>
+          <button class="primary">Triage lead</button>
+        </form>
+      </section>
+      <div>
+        <section>
+          <h2>Bulk CSV upload</h2>
+          <p class="muted">Columns: source, raw_text, external_id (optional). Up to 100 rows.</p>
+          <form id="csv-form" class="row">
+            <input type="file" id="file" accept=".csv" required>
+            <button class="primary">Upload</button>
+          </form>
+          <progress id="progress" value="0" max="1" hidden></progress>
+          <p id="batch-summary" class="muted"></p>
+          <ul id="batch-rows"></ul>
+        </section>
+        <section>
+          <h2>Outbound webhook</h2>
+          <form id="settings-form" class="row">
+            <input type="url" id="webhook" placeholder="https://webhook.site/..." aria-label="Webhook URL">
+            <button>Save</button>
+          </form>
+        </section>
+      </div>
+    </div>
+    <section>
+      <div class="row between"><h2>Leads</h2><div class="row"><button id="refresh">Refresh</button><button id="export">Export CSV</button></div></div>
+      <nav id="filters" class="row"></nav>
+      <div class="scroll"><table>
+        <thead><tr><th>Contact</th><th>Company</th><th>Intent</th><th>Status</th><th>Webhook</th><th>Received</th></tr></thead>
+        <tbody id="leads"></tbody>
+      </table></div>
+    </section>
+  </main>
+  <dialog id="detail"></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
